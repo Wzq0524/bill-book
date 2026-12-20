@@ -3,45 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的花销本</title>
+<title>我的花销本 💜</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui; }
-body { max-width: 720px; margin: 20px auto; padding: 20px; background: #f4f7fa; }
-.box { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
-h2 { margin-bottom: 16px; color: #222; }
-.row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-input, textarea { flex: 1; min-width: 140px; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
-button { padding: 10px 16px; border: none; border-radius: 6px; background: #4078c0; color: #fff; cursor: pointer; }
-button.gray { background: #6c757d; }
-.list { margin-top: 16px; }
-.item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
-.total { margin-top: 16px; font-weight: bold; color: #e63946; }
-.batch { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #ccc; }
-.batch textarea { width: 100%; min-height: 110px; margin: 10px 0; }
-.tip { font-size: 13px; color: #666; margin-top: 6px; }
-.del { background: #e63946; padding: 6px 10px; font-size: 13px; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang SC", "Microsoft Yahei", system-ui, sans-serif; }
+body {
+  min-height: 100vh;
+  padding: 24px 14px 50px;
+  background: linear-gradient(160deg, #f3e8ff 0%, #e9d5ff 45%, #ddd6fe 100%);
+  color: #4c1d95;
+}
+.wrap { max-width: 680px; margin: 0 auto; }
+.hero {
+  background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+  border-radius: 24px;
+  padding: 22px;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(139, 92, 246, .35);
+  margin-bottom: 18px;
+}
+.hero h1 { font-size: 22px; margin-bottom: 6px; }
+.hero .big { font-size: 30px; font-weight: 800; margin-top: 8px; }
+.hero .sub { opacity: .9; font-size: 14px; margin-top: 4px; }
+.card {
+  background: rgba(255,255,255,.92);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, .18);
+  margin-bottom: 16px;
+}
+.card h2 { font-size: 17px; margin-bottom: 14px; color: #6d28d9; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+input {
+  flex: 1 1 130px;
+  min-width: 120px;
+  padding: 12px 14px;
+  border: 2px solid #ede9fe;
+  border-radius: 14px;
+  font-size: 15px;
+  outline: none;
+  background: #faf5ff;
+}
+input:focus { border-color: #a78bfa; background: #fff; }
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #8b5cf6;
+  color: #fff;
+  transition: transform .08s ease;
+}
+button:active { transform: scale(.97); }
+button.soft { background: #c4b5fd; color: #4c1d95; }
+button.danger { background: #fca5a5; color: #7f1d1d; }
+.day-card {
+  background: rgba(255,255,255,.94);
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, .15);
+  border-left: 6px solid #c084fc;
+}
+.day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.day-title { font-weight: 800; font-size: 16px; color: #5b21b6; }
+.day-sum {
+  background: #f3e8ff;
+  color: #7c3aed;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px dashed #ede9fe;
+  gap: 10px;
+}
+.item:last-child { border-bottom: none; }
+.item-name { flex: 1; }
+.item-money { font-weight: 700; color: #6d28d9; }
+.mini-del {
+  padding: 5px 10px;
+  font-size: 13px;
+  border-radius: 10px;
+  background: #fecaca;
+  color: #991b1b;
+}
+textarea {
+  width: 100%;
+  min-height: 110px;
+  border: 2px solid #ede9fe;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+  resize: vertical;
+  background: #faf5ff;
+}
+textarea:focus { border-color: #a78bfa; background: #fff; }
+.tip { font-size: 13px; color: #7c6aa8; margin: 8px 0; line-height: 1.5; }
+.empty { text-align: center; color: #9f8cc9; padding: 24px 0; }
+.btn-line { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 </style>
 </head>
 <body>
-<div class="box">
-  <h2>我的每日花销</h2>
-
-  <div class="row">
-    <input id="date" type="date">
-    <input id="name" placeholder="消费项目，比如奶茶">
-    <input id="money" type="number" placeholder="金额" step="0.01">
-    <button onclick="addItem()">添加记录</button>
+<div class="wrap">
+  <div class="hero">
+    <h1>💜 我的花销本</h1>
+    <div class="sub">清清楚楚看每天花了多少</div>
+    <div class="big">总支出：<span id="sum">0.00</span> 元</div>
   </div>
 
-  <div class="list" id="list"></div>
-  <div class="total">总支出：<span id="sum">0</span> 元</div>
+  <div class="card">
+    <h2>✨ 记一笔</h2>
+    <div class="row">
+      <input id="date" type="date">
+      <input id="name" placeholder="消费项目，比如奶茶">
+      <input id="money" type="number" placeholder="金额" step="0.01" min="0">
+      <button onclick="addItem()">添加</button>
+    </div>
+  </div>
 
-  <div class="batch">
-    <h3>批量导入旧账</h3>
-    <div class="tip">每行一笔，格式：日期,项目,金额（例如：2026-11-18,早餐,4.5）</div>
-    <textarea id="batchText" placeholder="2026-11-18,早餐,4.5&#10;2026-11-18,中餐,20&#10;2026-11-19,喝水,2"></textarea>
-    <button onclick="importBatch()">批量导入</button>
-    <button class="gray" onclick="clearAll()">清空全部</button>
+  <div id="days"></div>
+
+  <div class="card">
+    <h2>📥 批量导入旧账</h2>
+    <div class="tip">每行一笔：日期,项目,金额<br>例：2026-11-18,早餐,4.5</div>
+    <textarea id="batchText" placeholder="2026-11-18,早餐,4.5&#10;2026-11-18,中餐,20"></textarea>
+    <div class="btn-line">
+      <button onclick="importBatch()">批量导入</button>
+      <button class="soft" onclick="clearAll()">清空全部</button>
+    </div>
   </div>
 </div>
 
@@ -52,29 +155,91 @@ function save() {
   localStorage.setItem("billRecords", JSON.stringify(records));
 }
 
+function fmt(n) {
+  return Number(n).toFixed(2);
+}
+
+function dayLabel(d) {
+  const parts = d.split("-");
+  return Number(parts[1]) + "月" + Number(parts[2]) + "日";
+}
+
 function render() {
-  const list = document.getElementById("list");
-  list.innerHTML = "";
+  const box = document.getElementById("days");
+  box.innerHTML = "";
+
+  if (records.length === 0) {
+    box.innerHTML = '<div class="day-card empty">还没有记录，先记一笔吧 🧋</div>';
+  } else {
+    const groups = {};
+    records.forEach(r => {
+      if (!groups[r.date]) groups[r.date] = [];
+      groups[r.date].push(r);
+    });
+
+    const dates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+
+    dates.forEach(date => {
+      const list = groups[date];
+      let dayTotal = 0;
+
+      const card = document.createElement("div");
+      card.className = "day-card";
+
+      const head = document.createElement("div");
+      head.className = "day-head";
+      head.innerHTML = '<div class="day-title">📅 ' + dayLabel(date) + '</div>';
+      const sum = document.createElement("div");
+      sum.className = "day-sum";
+
+      list.forEach((r, idxInDay) => {
+        dayTotal += Number(r.money);
+      });
+      sum.textContent = "当天 " + fmt(dayTotal) + " 元";
+      head.appendChild(sum);
+      card.appendChild(head);
+
+      list.forEach((r) => {
+        const realIndex = records.indexOf(r);
+        const row = document.createElement("div");
+        row.className = "item";
+
+        const left = document.createElement("span");
+        left.className = "item-name";
+        left.textContent = "· " + r.name;
+
+        const right = document.createElement("span");
+        right.style.display = "flex";
+        right.style.alignItems = "center";
+        right.style.gap = "8px";
+
+        const money = document.createElement("span");
+        money.className = "item-money";
+        money.textContent = fmt(r.money) + " 元";
+
+        const del = document.createElement("button");
+        del.className = "mini-del";
+        del.textContent = "删";
+        del.onclick = () => {
+          records.splice(realIndex, 1);
+          save();
+          render();
+        };
+
+        right.appendChild(money);
+        right.appendChild(del);
+        row.appendChild(left);
+        row.appendChild(right);
+        card.appendChild(row);
+      });
+
+      box.appendChild(card);
+    });
+  }
+
   let total = 0;
-
-  records.forEach((r, i) => {
-    total += Number(r.money);
-    const div = document.createElement("div");
-    div.className = "item";
-    div.innerHTML = `<span>${r.date}｜${r.name}｜${r.money}元</span>`;
-    const btn = document.createElement("button");
-    btn.className = "del";
-    btn.textContent = "删除";
-    btn.onclick = () => {
-      records.splice(i, 1);
-      save();
-      render();
-    };
-    div.appendChild(btn);
-    list.appendChild(div);
-  });
-
-  document.getElementById("sum").textContent = total.toFixed(2);
+  records.forEach(r => total += Number(r.money));
+  document.getElementById("sum").textContent = fmt(total);
 }
 
 function addItem() {
@@ -83,7 +248,7 @@ function addItem() {
   const money = document.getElementById("money").value;
 
   if (!date || !name || money === "") {
-    alert("日期、项目、金额都要填");
+    alert("日期、项目、金额都要填哦");
     return;
   }
 
@@ -112,11 +277,11 @@ function importBatch() {
   save();
   render();
   document.getElementById("batchText").value = "";
-  alert("成功导入 " + count + " 条");
+  alert("成功导入 " + count + " 条 💜");
 }
 
 function clearAll() {
-  if (confirm("确定清空全部记录吗？")) {
+  if (confirm("确定要清空全部记录吗？")) {
     records = [];
     save();
     render();
