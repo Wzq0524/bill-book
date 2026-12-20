@@ -138,12 +138,25 @@ textarea:focus { border-color: #a78bfa; background: #fff; }
   <div id="days"></div>
 
   <div class="card">
+    <h2>💾 跨设备搬账（电脑 ↔ 手机）</h2>
+    <div class="tip">
+      电脑上：点「复制全部账备份」，把内容发给自己微信<br>
+      手机上：粘贴到下面框里，点「恢复这些账」
+    </div>
+    <textarea id="backupText" placeholder="点上面按钮后，账会出现在这里/这里粘贴备份"></textarea>
+    <div class="btn-line">
+      <button class="soft" onclick="makeBackup()">📋 复制全部账备份</button>
+      <button onclick="restoreBackup()">♻️ 恢复这些账</button>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>📥 批量导入旧账</h2>
     <div class="tip">每行一笔：日期,项目,金额<br>例：2026-11-18,早餐,4.5</div>
     <textarea id="batchText" placeholder="2026-11-18,早餐,4.5&#10;2026-11-18,中餐,20"></textarea>
     <div class="btn-line">
       <button onclick="importBatch()">批量导入</button>
-      <button class="soft" onclick="clearAll()">清空全部</button>
+      <button class="danger" onclick="clearAll()">清空全部</button>
     </div>
   </div>
 </div>
@@ -162,6 +175,18 @@ function fmt(n) {
 function dayLabel(d) {
   const parts = d.split("-");
   return Number(parts[1]) + "月" + Number(parts[2]) + "日";
+}
+
+function parseLines(text) {
+  const lines = text.split("\n");
+  const result = [];
+  lines.forEach(line => {
+    const parts = line.split(/[,，]/).map(s => s.trim());
+    if (parts.length === 3 && parts[0] && parts[1] && !isNaN(Number(parts[2]))) {
+      result.push({ date: parts[0], name: parts[1], money: Number(parts[2]) });
+    }
+  });
+  return result;
 }
 
 function render() {
@@ -192,7 +217,7 @@ function render() {
       const sum = document.createElement("div");
       sum.className = "day-sum";
 
-      list.forEach((r, idxInDay) => {
+      list.forEach((r) => {
         dayTotal += Number(r.money);
       });
       sum.textContent = "当天 " + fmt(dayTotal) + " 元";
@@ -259,25 +284,52 @@ function addItem() {
   document.getElementById("money").value = "";
 }
 
+function makeBackup() {
+  if (records.length === 0) {
+    alert("现在没有账可以备份哦");
+    return;
+  }
+  const text = records.map(r => r.date + "," + r.name + "," + r.money).join("\n");
+  document.getElementById("backupText").value = text;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert("备份内容已经复制好了，直接发给自己微信就行 💜");
+    }).catch(() => {
+      alert("内容已经放进框里了，手动全选复制一下");
+    });
+  } else {
+    alert("内容已经放进框里了，手动全选复制一下");
+  }
+}
+
+function restoreBackup() {
+  const text = document.getElementById("backupText").value.trim();
+  if (!text) {
+    alert("先把备份内容粘进框里");
+    return;
+  }
+  const list = parseLines(text);
+  if (list.length === 0) {
+    alert("没识别到有效账目，检查一下每行是不是：日期,项目,金额");
+    return;
+  }
+  list.forEach(r => records.push(r));
+  save();
+  render();
+  alert("成功恢复 " + list.length + " 条，注意这是追加，不会覆盖旧账");
+}
+
 function importBatch() {
   const text = document.getElementById("batchText").value.trim();
   if (!text) return;
 
-  const lines = text.split("\n");
-  let count = 0;
-
-  lines.forEach(line => {
-    const parts = line.split(/[,，]/).map(s => s.trim());
-    if (parts.length === 3 && parts[0] && parts[1] && !isNaN(Number(parts[2]))) {
-      records.push({ date: parts[0], name: parts[1], money: Number(parts[2]) });
-      count++;
-    }
-  });
-
+  const list = parseLines(text);
+  list.forEach(r => records.push(r));
   save();
   render();
   document.getElementById("batchText").value = "";
-  alert("成功导入 " + count + " 条 💜");
+  alert("成功导入 " + list.length + " 条 💜");
 }
 
 function clearAll() {
