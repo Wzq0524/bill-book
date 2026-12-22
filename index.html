@@ -1,346 +1,394 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的花销本 💜</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>我的温馨小账本</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang SC", "Microsoft Yahei", system-ui, sans-serif; }
-body {
-  min-height: 100vh;
-  padding: 24px 14px 50px;
-  background: linear-gradient(160deg, #f3e8ff 0%, #e9d5ff 45%, #ddd6fe 100%);
-  color: #4c1d95;
-}
-.wrap { max-width: 680px; margin: 0 auto; }
-.hero {
-  background: linear-gradient(135deg, #a78bfa, #8b5cf6);
-  border-radius: 24px;
-  padding: 22px;
-  color: #fff;
-  box-shadow: 0 10px 28px rgba(139, 92, 246, .35);
-  margin-bottom: 18px;
-}
-.hero h1 { font-size: 22px; margin-bottom: 6px; }
-.hero .big { font-size: 30px; font-weight: 800; margin-top: 8px; }
-.hero .sub { opacity: .9; font-size: 14px; margin-top: 4px; }
-.card {
-  background: rgba(255,255,255,.92);
-  border-radius: 22px;
-  padding: 18px;
-  box-shadow: 0 8px 22px rgba(139, 92, 246, .18);
-  margin-bottom: 16px;
-}
-.card h2 { font-size: 17px; margin-bottom: 14px; color: #6d28d9; }
-.row { display: flex; flex-wrap: wrap; gap: 10px; }
-input {
-  flex: 1 1 130px;
-  min-width: 120px;
-  padding: 12px 14px;
-  border: 2px solid #ede9fe;
-  border-radius: 14px;
-  font-size: 15px;
-  outline: none;
-  background: #faf5ff;
-}
-input:focus { border-color: #a78bfa; background: #fff; }
-button {
-  border: none;
-  border-radius: 14px;
-  padding: 12px 18px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  background: #8b5cf6;
-  color: #fff;
-  transition: transform .08s ease;
-}
-button:active { transform: scale(.97); }
-button.soft { background: #c4b5fd; color: #4c1d95; }
-button.danger { background: #fca5a5; color: #7f1d1d; }
-.day-card {
-  background: rgba(255,255,255,.94);
-  border-radius: 20px;
-  padding: 16px 18px;
-  margin-bottom: 14px;
-  box-shadow: 0 6px 18px rgba(139, 92, 246, .15);
-  border-left: 6px solid #c084fc;
-}
-.day-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.day-title { font-weight: 800; font-size: 16px; color: #5b21b6; }
-.day-sum {
-  background: #f3e8ff;
-  color: #7c3aed;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 9px 0;
-  border-bottom: 1px dashed #ede9fe;
-  gap: 10px;
-}
-.item:last-child { border-bottom: none; }
-.item-name { flex: 1; }
-.item-money { font-weight: 700; color: #6d28d9; }
-.mini-del {
-  padding: 5px 10px;
-  font-size: 13px;
-  border-radius: 10px;
-  background: #fecaca;
-  color: #991b1b;
-}
-textarea {
-  width: 100%;
-  min-height: 110px;
-  border: 2px solid #ede9fe;
-  border-radius: 14px;
-  padding: 12px;
-  font-size: 14px;
-  outline: none;
-  resize: vertical;
-  background: #faf5ff;
-}
-textarea:focus { border-color: #a78bfa; background: #fff; }
-.tip { font-size: 13px; color: #7c6aa8; margin: 8px 0; line-height: 1.5; }
-.empty { text-align: center; color: #9f8cc9; padding: 24px 0; }
-.btn-line { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(160deg, #fff7ed 0%, #fce7f3 55%, #ede9fe 100%);
+    color: #5b4a55;
+    padding: 16px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .card {
+    background: rgba(255,255,255,.82);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(214, 158, 190, .18);
+    margin-bottom: 16px;
+    backdrop-filter: blur(6px);
+  }
+  .profile {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .avatar {
+    width: 62px; height: 62px; border-radius: 50%;
+    object-fit: cover;
+    background: #fbcfe8;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,.08);
+    cursor: pointer;
+  }
+  .avatarPlaceholder {
+    width: 62px; height: 62px; border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 28px; background: #fbcfe8; border: 3px solid #fff;
+    cursor: pointer;
+  }
+  .name {
+    font-size: 20px; font-weight: 700; color: #835874;
+    cursor: pointer;
+  }
+  .sub { font-size: 13px; color: #a08b98; margin-top: 4px; }
+  .totalBox {
+    text-align: center; padding: 22px 10px;
+  }
+  .totalLabel { font-size: 14px; color: #9b8491; }
+  .totalNum {
+    font-size: 38px; font-weight: 800; color: #be6b96;
+    margin-top: 6px;
+  }
+  h2 { font-size: 16px; margin: 0 0 12px; color: #835874; }
+  input, textarea {
+    width: 100%; padding: 11px 13px;
+    border: 1px solid #f1d4e2; border-radius: 14px;
+    font-size: 15px; background: #fffdfa; outline: none;
+    margin-bottom: 10px;
+  }
+  input:focus { border-color: #f9a8d4; }
+  .row { display: flex; gap: 10px; }
+  .row input { flex: 1; }
+  button {
+    border: none; border-radius: 14px; padding: 11px 16px;
+    background: #f9a8d4; color: #7c3a60; font-weight: 700;
+    cursor: pointer; font-size: 14px;
+  }
+  button.soft { background: #ede9fe; color: #6d5aa8; }
+  button.gray { background: #f3f4f6; color: #6b7280; }
+  .dayTitle {
+    display:flex; justify-content: space-between; align-items:center;
+    font-weight: 700; color: #8d6478; margin-bottom: 8px;
+  }
+  .daySum {
+    background: #fce7f3; padding: 4px 10px; border-radius: 999px;
+    font-size: 13px; color: #be6b96;
+  }
+  .item {
+    display:flex; justify-content: space-between; align-items:center;
+    padding: 9px 4px; border-bottom: 1px dashed #f3d9e6;
+  }
+  .item:last-child { border-bottom: none; }
+  .del {
+    background: transparent; color: #d98aa8; padding: 4px 8px;
+    font-size: 13px;
+  }
+  .syncStatus { font-size: 13px; margin-top: 8px; color: #8b7a86; }
+  details summary { cursor: pointer; font-weight:700; color:#835874; }
+  .tip { font-size:12px; color:#a08b98; line-height:1.6; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hero">
-    <h1>💜 我的花销本</h1>
-    <div class="sub">清清楚楚看每天花了多少</div>
-    <div class="big">总支出：<span id="sum">0.00</span> 元</div>
+
+  <div class="card profile">
+    <div id="avatarBox">
+      <div class="avatarPlaceholder" id="avatarBtn">🌷</div>
+    </div>
+    <div>
+      <div class="name" id="nameText">点我设置名字</div>
+      <div class="sub">今天也要好好记账呀 ✨</div>
+    </div>
+    <input type="file" id="avatarFile" accept="image/*" style="display:none">
+  </div>
+
+  <div class="card totalBox">
+    <div class="totalLabel">我的总花销</div>
+    <div class="totalNum" id="total">0.00</div>
   </div>
 
   <div class="card">
-    <h2>✨ 记一笔</h2>
+    <h2>记一笔</h2>
     <div class="row">
-      <input id="date" type="date">
-      <input id="name" placeholder="消费项目，比如奶茶">
-      <input id="money" type="number" placeholder="金额" step="0.01" min="0">
-      <button onclick="addItem()">添加</button>
+      <input type="date" id="date">
+      <input type="number" id="money" placeholder="金额" step="0.01">
     </div>
-  </div>
-
-  <div id="days"></div>
-
-  <div class="card">
-    <h2>💾 跨设备搬账（电脑 ↔ 手机）</h2>
-    <div class="tip">
-      电脑上：点「复制全部账备份」，把内容发给自己微信<br>
-      手机上：粘贴到下面框里，点「恢复这些账」
-    </div>
-    <textarea id="backupText" placeholder="点上面按钮后，账会出现在这里/这里粘贴备份"></textarea>
-    <div class="btn-line">
-      <button class="soft" onclick="makeBackup()">📋 复制全部账备份</button>
-      <button onclick="restoreBackup()">♻️ 恢复这些账</button>
-    </div>
+    <input type="text" id="thing" placeholder="买了什么（例如：食堂午饭）">
+    <button onclick="addRecord()">添加这笔</button>
   </div>
 
   <div class="card">
-    <h2>📥 批量导入旧账</h2>
-    <div class="tip">每行一笔：日期,项目,金额<br>例：2026-11-18,早餐,4.5</div>
-    <textarea id="batchText" placeholder="2026-11-18,早餐,4.5&#10;2026-11-18,中餐,20"></textarea>
-    <div class="btn-line">
-      <button onclick="importBatch()">批量导入</button>
-      <button class="danger" onclick="clearAll()">清空全部</button>
-    </div>
+    <h2>账单</h2>
+    <div id="list"></div>
   </div>
+
+  <div class="card">
+    <details>
+      <summary>云端同步（电脑 / 手机互通）</summary>
+      <div style="height:10px"></div>
+      <input id="ghOwner" placeholder="你的 GitHub 用户名">
+      <input id="ghRepo" placeholder="私有数据仓库名，例如 my-bill-data">
+      <input id="ghFile" placeholder="数据文件名，默认 bill-data.json">
+      <input id="ghToken" type="password" placeholder="只填在这个页面，不要发给别人">
+      <div class="row">
+        <button onclick="cloudPull()">从云端拉最新</button>
+        <button class="soft" onclick="cloudPush()">保存到云端</button>
+      </div>
+      <div class="syncStatus" id="syncStatus">还没同步过。</div>
+      <p class="tip">令牌只存在当前浏览器，不会写进网页；建议单独建一个私有仓库。</p >
+    </details>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>本地备份 / 批量导入 / 清空</summary>
+      <div style="height:10px"></div>
+      <textarea id="backupText" rows="4" placeholder="每行：日期,项目,金额"></textarea>
+      <div class="row">
+        <button class="soft" onclick="makeBackup()">复制全部账备份</button>
+        <button class="soft" onclick="restoreBackup()">恢复这些账</button>
+        <button class="gray" onclick="clearAll()">清空全部</button>
+      </div>
+    </details>
+  </div>
+
 </div>
 
 <script>
-let records = JSON.parse(localStorage.getItem("billRecords") || "[]");
+  const LS_KEY = "warmBillRecordsV2";
+  const LS_PROFILE = "warmBillProfileV2";
+  const LS_GH = "warmBillGhV2";
+  let records = JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+  let profile = JSON.parse(localStorage.getItem(LS_PROFILE) || '{"name":"","avatar":""}');
 
-function save() {
-  localStorage.setItem("billRecords", JSON.stringify(records));
-}
+  document.getElementById("date").valueAsDate = new Date();
 
-function fmt(n) {
-  return Number(n).toFixed(2);
-}
-
-function dayLabel(d) {
-  const parts = d.split("-");
-  return Number(parts[1]) + "月" + Number(parts[2]) + "日";
-}
-
-function parseLines(text) {
-  const lines = text.split("\n");
-  const result = [];
-  lines.forEach(line => {
-    const parts = line.split(/[,，]/).map(s => s.trim());
-    if (parts.length === 3 && parts[0] && parts[1] && !isNaN(Number(parts[2]))) {
-      result.push({ date: parts[0], name: parts[1], money: Number(parts[2]) });
-    }
-  });
-  return result;
-}
-
-function render() {
-  const box = document.getElementById("days");
-  box.innerHTML = "";
-
-  if (records.length === 0) {
-    box.innerHTML = '<div class="day-card empty">还没有记录，先记一笔吧 🧋</div>';
-  } else {
-    const groups = {};
-    records.forEach(r => {
-      if (!groups[r.date]) groups[r.date] = [];
-      groups[r.date].push(r);
-    });
-
-    const dates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
-
-    dates.forEach(date => {
-      const list = groups[date];
-      let dayTotal = 0;
-
-      const card = document.createElement("div");
-      card.className = "day-card";
-
-      const head = document.createElement("div");
-      head.className = "day-head";
-      head.innerHTML = '<div class="day-title">📅 ' + dayLabel(date) + '</div>';
-      const sum = document.createElement("div");
-      sum.className = "day-sum";
-
-      list.forEach((r) => {
-        dayTotal += Number(r.money);
-      });
-      sum.textContent = "当天 " + fmt(dayTotal) + " 元";
-      head.appendChild(sum);
-      card.appendChild(head);
-
-      list.forEach((r) => {
-        const realIndex = records.indexOf(r);
-        const row = document.createElement("div");
-        row.className = "item";
-
-        const left = document.createElement("span");
-        left.className = "item-name";
-        left.textContent = "· " + r.name;
-
-        const right = document.createElement("span");
-        right.style.display = "flex";
-        right.style.alignItems = "center";
-        right.style.gap = "8px";
-
-        const money = document.createElement("span");
-        money.className = "item-money";
-        money.textContent = fmt(r.money) + " 元";
-
-        const del = document.createElement("button");
-        del.className = "mini-del";
-        del.textContent = "删";
-        del.onclick = () => {
-          records.splice(realIndex, 1);
-          save();
-          render();
-        };
-
-        right.appendChild(money);
-        right.appendChild(del);
-        row.appendChild(left);
-        row.appendChild(right);
-        card.appendChild(row);
-      });
-
-      box.appendChild(card);
-    });
-  }
-
-  let total = 0;
-  records.forEach(r => total += Number(r.money));
-  document.getElementById("sum").textContent = fmt(total);
-}
-
-function addItem() {
-  const date = document.getElementById("date").value;
-  const name = document.getElementById("name").value.trim();
-  const money = document.getElementById("money").value;
-
-  if (!date || !name || money === "") {
-    alert("日期、项目、金额都要填哦");
-    return;
-  }
-
-  records.push({ date, name, money: Number(money) });
-  save();
-  render();
-  document.getElementById("name").value = "";
-  document.getElementById("money").value = "";
-}
-
-function makeBackup() {
-  if (records.length === 0) {
-    alert("现在没有账可以备份哦");
-    return;
-  }
-  const text = records.map(r => r.date + "," + r.name + "," + r.money).join("\n");
-  document.getElementById("backupText").value = text;
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(() => {
-      alert("备份内容已经复制好了，直接发给自己微信就行 💜");
-    }).catch(() => {
-      alert("内容已经放进框里了，手动全选复制一下");
-    });
-  } else {
-    alert("内容已经放进框里了，手动全选复制一下");
-  }
-}
-
-function restoreBackup() {
-  const text = document.getElementById("backupText").value.trim();
-  if (!text) {
-    alert("先把备份内容粘进框里");
-    return;
-  }
-  const list = parseLines(text);
-  if (list.length === 0) {
-    alert("没识别到有效账目，检查一下每行是不是：日期,项目,金额");
-    return;
-  }
-  list.forEach(r => records.push(r));
-  save();
-  render();
-  alert("成功恢复 " + list.length + " 条，注意这是追加，不会覆盖旧账");
-}
-
-function importBatch() {
-  const text = document.getElementById("batchText").value.trim();
-  if (!text) return;
-
-  const list = parseLines(text);
-  list.forEach(r => records.push(r));
-  save();
-  render();
-  document.getElementById("batchText").value = "";
-  alert("成功导入 " + list.length + " 条 💜");
-}
-
-function clearAll() {
-  if (confirm("确定要清空全部记录吗？")) {
-    records = [];
-    save();
+  function saveLocal(){
+    localStorage.setItem(LS_KEY, JSON.stringify(records));
     render();
   }
-}
 
-render();
+  function fmt(n){ return Number(n).toFixed(2); }
+
+  function addRecord(){
+    const date = document.getElementById("date").value;
+    const thing = document.getElementById("thing").value.trim();
+    const money = parseFloat(document.getElementById("money").value);
+    if(!date || !thing || isNaN(money)){ alert("日期、项目、金额都要填哦"); return; }
+    records.push({
+      id: Date.now() + "_" + Math.random().toString(16).slice(2),
+      date, thing, money,
+      updatedAt: Date.now()
+    });
+    document.getElementById("thing").value = "";
+    document.getElementById("money").value = "";
+    saveLocal();
+  }
+
+  function del(id){
+    if(!confirm("删掉这一笔？")) return;
+    records = records.filter(r => r.id !== id);
+    saveLocal();
+  }
+
+  function render(){
+    const total = records.reduce((s,r)=>s+Number(r.money),0);
+    document.getElementById("total").textContent = fmt(total);
+
+    const groups = {};
+    records.forEach(r => {
+      if(!groups[r.date]) groups[r.date] = [];
+      groups[r.date].push(r);
+    });
+    const dates = Object.keys(groups).sort((a,b)=> b.localeCompare(a));
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+    if(dates.length === 0){
+      list.innerHTML = '<div class="tip">还没有记录，写下第一笔吧。</div>';
+      return;
+    }
+    dates.forEach(d => {
+      const dayItems = groups[d];
+      const sum = dayItems.reduce((s,r)=>s+Number(r.money),0);
+      const box = document.createElement("div");
+      box.className = "day";
+      box.innerHTML = `
+        <div class="dayTitle">
+          <span>${d}</span>
+          <span class="daySum">当天 ${fmt(sum)} 元</span>
+        </div>`;
+      dayItems.forEach(r => {
+        const line = document.createElement("div");
+        line.className = "item";
+        line.innerHTML = `<span>${r.thing}</span><span>${fmt(r.money)} 元
+          <button class="del">删除</button></span>`;
+        line.querySelector("button").onclick = ()=>del(r.id);
+        box.appendChild(line);
+      });
+      list.appendChild(box);
+    });
+  }
+
+  function makeBackup(){
+    const text = records.map(r=>`${r.date},${r.thing},${r.money}`).join("\n");
+    document.getElementById("backupText").value = text;
+    if(navigator.clipboard) navigator.clipboard.writeText(text);
+  }
+
+  function restoreBackup(){
+    const text = document.getElementById("backupText").value.trim();
+    if(!text) return;
+    text.split("\n").forEach(line=>{
+      const p = line.split(",");
+      if(p.length < 3) return;
+      const money = parseFloat(p[2]);
+      if(isNaN(money)) return;
+      records.push({
+        id: Date.now()+"_"+Math.random().toString(16).slice(2)+Math.random(),
+        date: p[0].trim(),
+        thing: p.slice(1,-1).join(",").trim(),
+        money,
+        updatedAt: Date.now()
+      });
+    });
+    saveLocal();
+  }
+
+  function clearAll(){
+    if(!confirm("真的全部清空吗？建议先复制备份。")) return;
+    records = [];
+    saveLocal();
+  }
+
+  // 头像和名字
+  const nameText = document.getElementById("nameText");
+  nameText.textContent = profile.name || "点我设置名字";
+  nameText.onclick = ()=>{
+    const v = prompt("你的名字 / 昵称：", profile.name || "");
+    if(v !== null){
+      profile.name = v.trim();
+      nameText.textContent = profile.name || "点我设置名字";
+      localStorage.setItem(LS_PROFILE, JSON.stringify(profile));
+    }
+  };
+
+  function drawAvatar(){
+    const box = document.getElementById("avatarBox");
+    if(profile.avatar){
+      box.innerHTML = `< img class="avatar" id="avatarImg" src="${profile.avatar}">`;
+      document.getElementById("avatarImg").onclick = ()=>document.getElementById("avatarFile").click();
+    }else{
+      box.innerHTML = `<div class="avatarPlaceholder" id="avatarBtn">🌷</div>`;
+      document.getElementById("avatarBtn").onclick = ()=>document.getElementById("avatarFile").click();
+    }
+  }
+  document.getElementById("avatarFile").onchange = e=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      profile.avatar = reader.result;
+      localStorage.setItem(LS_PROFILE, JSON.stringify(profile));
+      drawAvatar();
+    };
+    reader.readAsDataURL(file);
+  };
+  drawAvatar();
+
+  // GitHub 配置
+  function loadGh(){
+    const g = JSON.parse(localStorage.getItem(LS_GH) || "{}");
+    document.getElementById("ghOwner").value = g.owner || "";
+    document.getElementById("ghRepo").value = g.repo || "";
+    document.getElementById("ghFile").value = g.file || "bill-data.json";
+    document.getElementById("ghToken").value = g.token || "";
+  }
+  function saveGh(){
+    const g = {
+      owner: document.getElementById("ghOwner").value.trim(),
+      repo: document.getElementById("ghRepo").value.trim(),
+      file: document.getElementById("ghFile").value.trim() || "bill-data.json",
+      token: document.getElementById("ghToken").value.trim()
+    };
+    localStorage.setItem(LS_GH, JSON.stringify(g));
+    return g;
+  }
+  function setStatus(t){ document.getElementById("syncStatus").textContent = t; }
+
+  async function ghRequest(path, options){
+    const g = saveGh();
+    const res = await fetch(`https://api.github.com/repos/${g.owner}/${g.repo}/contents/${g.file}${path}`, {
+      ...options,
+      headers: {
+        "Authorization": `token ${g.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        ...(options?.headers||{})
+      }
+    });
+    if(!res.ok){
+      let msg = await res.text();
+      throw new Error(res.status + " " + msg);
+    }
+    return res.status === 204 ? null : res.json();
+  }
+
+  function mergeRecords(cloud){
+    const map = {};
+    [...records, ...cloud].forEach(r=>{
+      if(!r.id) r.id = Date.now()+"_"+Math.random().toString(16).slice(2);
+      if(!map[r.id] || (r.updatedAt||0) > (map[r.id].updatedAt||0)){
+        map[r.id] = r;
+      }
+    });
+    return Object.values(map);
+  }
+
+  async function cloudPull(){
+    try{
+      setStatus("正在拉取云端...");
+      const data = await ghRequest("");
+      const cloud = JSON.parse(decodeURIComponent(escape(atob(data.content)))).records || [];
+      records = mergeRecords(cloud);
+      saveLocal();
+      setStatus("拉好啦，已经合并到最新。");
+    }catch(err){
+      setStatus("拉取失败：" + err.message);
+    }
+  }
+
+  async function cloudPush(){
+    try{
+      setStatus("正在读取云端并合并...");
+      let cloud = [];
+      let sha = null;
+      try{
+        const old = await ghRequest("");
+        sha = old.sha;
+        cloud = JSON.parse(decodeURIComponent(escape(atob(old.content)))).records || [];
+      }catch(e){
+        if(!String(e.message).startsWith("404")) throw e;
+      }
+      records = mergeRecords(cloud);
+      saveLocal();
+      const body = {
+        message: "更新温馨小账本 " + new Date().toLocaleString(),
+        content: btoa(unescape(encodeURIComponent(JSON.stringify({records}, null, 2))))
+      };
+      if(sha) body.sha = sha;
+      setStatus("正在保存...");
+      await ghRequest("", { method: "PUT", body: JSON.stringify(body) });
+      setStatus("已经保存到云端啦。");
+    }catch(err){
+      setStatus("保存失败：" + err.message);
+    }
+  }
+
+  loadGh();
+  render();
 </script>
 </body>
 </html>
