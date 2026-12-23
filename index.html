@@ -47,6 +47,8 @@
       outline:none;
       background:#fff;
       font-size:15px;
+      color:#5b4a55;
+      font-family: inherit;
     }
     button {
       border:none;
@@ -97,6 +99,7 @@
     .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
     #syncStatus { font-size:13px; color:#9b7d8e; min-height:18px; }
     .tip { font-size:12px; color:#b39aa7; line-height:1.5; }
+    .field-label { font-size:12px; color:#a08494; margin-bottom:-4px; }
   </style>
 </head>
 <body>
@@ -115,6 +118,11 @@
     </div>
 
     <div class="card">
+      <div class="field-label">记哪天（默认今天，也能补记以前的）</div>
+      <div class="row" style="margin-bottom:10px">
+        <input id="inDate" type="date" style="max-width:190px" />
+        <button id="btnToday" class="ghost">回到今天</button>
+      </div>
       <div class="row">
         <input id="inName" placeholder="买了什么（例如：食堂午饭）" />
         <input id="inAmount" type="number" step="0.01" placeholder="金额" style="max-width:120px" />
@@ -131,7 +139,7 @@
         <summary>云端同步（电脑 / 手机互通）</summary>
         <div class="sync-row">
           <input id="ghOwner" placeholder="GitHub 用户名，例如 Wzq0524" />
-          <input id="ghRepo" placeholder="仓库名，例如 my-bill-data" />
+          <input id="ghRepo" placeholder="仓库名，例如 -my-bill-data" />
           <input id="ghFile" placeholder="文件名，例如 bill-data.json" />
           <input id="ghToken" type="password" placeholder="细粒度访问令牌（token）" />
           <div class="btns">
@@ -168,6 +176,16 @@
       const m = String(d.getMonth() + 1).padStart(2, "0");
       const day = String(d.getDate()).padStart(2, "0");
       return d.getFullYear() + "-" + m + "-" + day;
+    }
+
+    const WEEK = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+
+    function prettyDate(dateStr) {
+      const p = String(dateStr || "").split("-");
+      if (p.length !== 3) return dateStr || "未填日期";
+      const d = new Date(p[0], Number(p[1]) - 1, Number(p[2]));
+      const w = isNaN(d.getTime()) ? "" : " " + WEEK[d.getDay()];
+      return p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日" + w;
     }
 
     function loadLocal() {
@@ -213,7 +231,7 @@
       const res = await fetch(url, {
         method: (options && options.method) || "GET",
         headers: {
-          "Authorization": "Bearer " + g.token,
+          "Authorization": "token " + g.token,
           "Accept": "application/vnd.github+json",
           "X-GitHub-Api-Version": "2022-11-28",
           "Content-Type": "application/json"
@@ -294,6 +312,8 @@
     }
 
     function addRecord() {
+      const dateInput = document.getElementById("inDate");
+      const date = dateInput.value || todayStr();
       const name = document.getElementById("inName").value.trim();
       const amount = parseFloat(document.getElementById("inAmount").value);
       if (!name || isNaN(amount) || amount <= 0) {
@@ -304,11 +324,12 @@
         id: Date.now() + "_" + Math.random().toString(16).slice(2),
         name: name,
         amount: amount,
-        date: todayStr(),
+        date: date,
         updatedAt: Date.now()
       });
       document.getElementById("inName").value = "";
       document.getElementById("inAmount").value = "";
+      dateInput.value = todayStr();
       saveLocal();
       render();
     }
@@ -363,7 +384,9 @@
       Object.keys(groups).sort().reverse().forEach(function (d) {
         const title = document.createElement("div");
         title.className = "day-title";
-        title.textContent = d;
+        let daySum = 0;
+        groups[d].forEach(function (r) { daySum += Number(r.amount) || 0; });
+        title.textContent = prettyDate(d) + "　当天 " + daySum.toFixed(2) + " 元";
         box.appendChild(title);
 
         groups[d].forEach(function (r) {
@@ -404,6 +427,9 @@
     }
 
     document.getElementById("btnAdd").onclick = addRecord;
+    document.getElementById("btnToday").onclick = function () {
+      document.getElementById("inDate").value = todayStr();
+    };
     document.getElementById("btnPull").onclick = cloudPull;
     document.getElementById("btnPush").onclick = cloudPush;
     document.getElementById("btnExport").onclick = exportFile;
@@ -423,6 +449,7 @@
 
     loadGh();
     loadLocal();
+    document.getElementById("inDate").value = todayStr();
     render();
   </script>
 </body>
